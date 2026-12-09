@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="جبرية سنتر - الولاء" />
+  <title>نظام ولاء وباركود جبرية سنتر للإلكترونيات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --brand-red: #C41E24;
+      --brand-red-dark: #9E161B;
+      --brand-red-soft: #FEF2F2;
+      --brand-red-border: #FECACA;
+      --brand-black: #18181B;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --border-light: #E2E8F0;
+      --whatsapp: #16A34A;
+      --whatsapp-dark: #15803D;
+      --gold: #D97706;
+      --gold-bg: #FFFBEB;
+      --gold-border: #FDE68A;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .app-container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 14px 48px;
+    }
+
+    /* Header & Logo */
+    .top-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      text-align: center;
+    }
+
+    .logo-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 10px;
+      direction: ltr;
+    }
+
+    .logo-wrapper svg,
+    .logo-wrapper img {
+      max-width: 310px;
+      width: 100%;
+      height: auto;
+      max-height: 105px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Mode Switcher */
+    .mode-bar {
+      display: flex;
+      gap: 8px;
+      background: #F1F5F9;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--brand-red);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(196, 30, 36, 0.25);
+    }
+
+    /* Branch Switcher */
+    .branch-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .branch-btn {
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      text-align: right;
+      transition: all 0.2s;
+    }
+
+    .branch-btn.active {
+      border-color: var(--brand-red);
+      background: var(--brand-red-soft);
+    }
+
+    .branch-btn .b-title {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .branch-btn.active .b-title {
+      color: var(--brand-red);
+    }
+
+    .branch-btn .b-phone {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    /* Toolbar Icons */
+    .quick-tools {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tool-chip {
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tool-chip:active {
+      transform: scale(0.98);
+    }
+
+    /* Slogan Banner */
+    .slogan-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 12px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .slogan-card h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .slogan-card p {
+      margin: 2px 0 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--brand-red);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-info span {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stat-info strong {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: #F8FAFC;
+    }
+
+    /* Cards & Forms */
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vip-pill {
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border-light);
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #FFFFFF;
+      outline: none;
+    }
+
+    .input-control:focus {
+      border-color: var(--brand-red);
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 12px;
+      background: var(--brand-red);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(196, 30, 36, 0.22);
+    }
+
+    .btn-primary:active {
+      background: var(--brand-red-dark);
+      transform: scale(0.99);
+    }
+
+    /* Customer List */
+    .search-box {
+      margin-bottom: 12px;
+    }
+
+    .customer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+
+    .customer-item {
+      border: 1.5px solid var(--border-light);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      background: #FFFFFF;
+      transition: all 0.15s;
+    }
+
+    .customer-item.selected {
+      border-color: var(--brand-red);
+      background: var(--brand-red-soft);
+    }
+
+    .c-meta strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .c-meta small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .c-badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 900;
+      background: #F1F5F9;
+      color: var(--text-main);
+      border: 1px solid var(--border-light);
+    }
+
+    .c-badge.ready {
+      background: #DCFCE7;
+      color: #166534;
+      border-color: #86EFAC;
+    }
+
+    /* Loyalty Pass Card */
+    .loyalty-pass {
+      background: #FFFFFF;
+      border: 2px solid var(--border-light);
+      border-top: 6px solid var(--brand-red);
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .pass-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dashed var(--border-light);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pass-logo {
+      max-width: 175px;
+      direction: ltr;
+    }
+
+    .pass-logo svg,
+    .pass-logo img {
+      width: 100%;
+      height: auto;
+      max-height: 60px;
+      object-fit: contain;
+    }
+
+    .pass-id-box {
+      text-align: left;
+    }
+
+    .pass-id-box span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .pass-id-box strong {
+      display: inline-block;
+      background: var(--brand-red-soft);
+      color: var(--brand-red);
+      border: 1px solid var(--brand-red-border);
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 900;
+      direction: ltr;
+    }
+
+    .pass-customer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      background: #F8FAFC;
+      padding: 10px 12px;
+      border-radius: 14px;
+    }
+
+    .pass-customer-row h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .pass-customer-row p {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    /* 5-Step Stamps */
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .stamp-slot {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: 2px dashed #CBD5E1;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .stamp-slot.filled {
+      border: 2px solid var(--brand-red);
+      background: var(--brand-red-soft);
+      color: var(--brand-red);
+    }
+
+    .stamp-slot.gift {
+      border: 2px dashed var(--gold);
+      background: var(--gold-bg);
+      color: var(--gold);
+    }
+
+    .stamp-slot.gift.unlocked {
+      border: 2px solid #16A34A;
+      background: #DCFCE7;
+      color: #15803D;
+      animation: pulse 1.8s infinite;
+    }
+
+    .stamp-num {
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .stamp-label {
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .status-banner {
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      background: #F1F5F9;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .status-banner.ready {
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+
+    /* Rewards List */
+    .rewards-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+    }
+
+    .rewards-box h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #92400E;
+    }
+
+    .rewards-box ul {
+      margin: 0;
+      padding-right: 18px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #78350F;
+    }
+
+    /* QR & Footer */
+    .qr-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      background: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    #qrcode {
+      padding: 8px;
+      background: #FFFFFF;
+      border-radius: 10px;
+    }
+
+    .qr-caption {
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .branches-footer {
+      border-top: 1px solid var(--border-light);
+      padding-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .branch-foot-col strong {
+      display: block;
+      color: var(--text-main);
+      font-size: 11px;
+    }
+
+    /* Cashier Action Buttons */
+    .cashier-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .btn-stamp {
+      background: var(--brand-red);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-stamp:disabled {
+      background: #CBD5E1;
+      cursor: not-allowed;
+    }
+
+    .btn-redeem {
+      background: #16A34A;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-redeem:disabled {
+      background: #E2E8F0;
+      color: #94A3B8;
+      cursor: not-allowed;
+    }
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: #FFFFFF;
+      text-decoration: none;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-whatsapp:active {
+      background: var(--whatsapp-dark);
+    }
+
+    .secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-outline.gold {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      color: #92400E;
+    }
+
+    .btn-outline.green {
+      background: #F0FDF4;
+      border-color: #BBF7D0;
+      color: #166534;
+    }
+
+    .utility-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-light);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 4px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .link-btn.warn {
+      color: var(--gold);
+    }
+
+    .link-btn.danger {
+      color: var(--brand-red);
+    }
+
+    /* History Log */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .history-item {
+      background: #F8FAFC;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 18px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .reward-choice {
+      width: 100%;
+      text-align: right;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border-light);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .reward-choice:hover {
+      border-color: var(--brand-red);
+      background: var(--brand-red-soft);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      z-index: 1000;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .top-header,
+      .slogan-card,
+      .stats-grid,
+      #registerCard,
+      #customersCard,
+      #cashierControls,
+      #historyCard,
+      .no-print {
+        display: none !important;
+      }
+      .app-container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .loyalty-pass {
+        border: 2px solid #000000;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="logo-wrapper" id="mainLogoContainer"></div>
+
+      <div class="sync-badge">
+        <span class="sync-dot"></span>
+        <span id="syncStatusText">متصل بالسحابة (الفرعان متزامنان)</span>
+      </div>
+
+      <div class="mode-bar" id="modeBar">
+        <button class="mode-btn active" id="btnModeCashier" onclick="setMode('cashier')">🖥️ وضع الكاشير</button>
+        <button class="mode-btn" id="btnModeCustomer" onclick="setMode('customer')">📱 وضع الزبون (عرض فقط)</button>
+      </div>
+
+      <div class="branch-bar" id="branchBar">
+        <button class="branch-btn active" id="branchBtn1" onclick="selectBranch('b1')">
+          <span class="b-title">📍 فرع المدبسة - بيت لحم</span>
+          <span class="b-phone">0569743300 | 02-2765557</span>
+        </button>
+        <button class="branch-btn" id="branchBtn2" onclick="selectBranch('b2')">
+          <span class="b-title">📍 فرع شارع المهد (دوار نيسان)</span>
+          <span class="b-phone">0569101001 | 02-2765558</span>
+        </button>
+      </div>
+
+      <div class="quick-tools" id="quickTools">
+        <button class="tool-chip" onclick="triggerLogoUpload()">🖼️ تغيير الشعار</button>
+        <button class="tool-chip" onclick="exportBackup()">💾 نسخة احتياطية</button>
+        <button class="tool-chip" onclick="triggerImportBackup()">📂 استعادة</button>
+        <input type="file" id="logoFileInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+        <input type="file" id="backupFileInput" accept=".json" class="hidden" onchange="handleImportBackup(event)" />
+      </div>
+    </header>
+
+    <!-- Slogan Banner -->
+    <section class="slogan-card">
+      <h1>جبرية سنتر للإلكترونيات</h1>
+      <p>«من تكريمنا... جهازك يحتاج إلى دلال ✨»</p>
+    </section>
+
+    <!-- Stats Grid (Cashier Only) -->
+    <section class="stats-grid" id="statsSection">
+      <div class="stat-box">
+        <div class="stat-info">
+          <span>إجمالي الزبائن</span>
+          <strong id="statCustomers">0</strong>
+        </div>
+        <div class="stat-icon">👥</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-info">
+          <span>المشتريات المسجلة</span>
+          <strong id="statPurchases">0</strong>
+        </div>
+        <div class="stat-icon">🛍️</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-info">
+          <span>جاهزون للهدية الـ5</span>
+          <strong id="statReady" style="color:#16A34A;">0</strong>
+        </div>
+        <div class="stat-icon">🎁</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-info">
+          <span>هدايا تم صرفها</span>
+          <strong id="statRedeemed" style="color:#D97706;">0</strong>
+        </div>
+        <div class="stat-icon">🏆</div>
+      </div>
+    </section>
+
+    <!-- Register New Customer (Cashier Only) -->
+    <section class="card" id="registerCard">
+      <div class="card-header">
+        <h2 class="card-title">🔴 تسجيل زبون وإصدار باركود</h2>
+        <span class="vip-pill">عضوية VIP</span>
+      </div>
+      <div class="form-grid">
+        <div class="input-group">
+          <label for="custName">اسم الزبون الكامل *</label>
+          <input type="text" id="custName" class="input-control" placeholder="مثال: أسامة حزبون" />
+        </div>
+        <div class="input-group">
+          <label for="custPhone">رقم الجوال (واتساب) *</label>
+          <input type="tel" id="custPhone" class="input-control" dir="ltr" placeholder="059XXXXXXX أو 056XXXXXXX" />
+        </div>
+      </div>
+      <button class="btn-primary" onclick="registerCustomer()">➕ حفظ الزبون وإصدار بطاقة الولاء</button>
+    </section>
+
+    <!-- Customer List (Cashier Only) -->
+    <section class="card" id="customersCard">
+      <div class="card-header">
+        <h2 class="card-title">الزبائن المسجلون</h2>
+        <span id="customerCountBadge" style="font-size:12px;font-weight:800;color:var(--text-muted);">0 زبون</span>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" class="input-control" placeholder="🔍 ابحث بالاسم أو رقم الجوال أو رقم العضوية..." oninput="renderCustomerList()" />
+      </div>
+      <div class="customer-list" id="customerList"></div>
+    </section>
+
+    <!-- Digital Loyalty Pass (Visible in both Cashier & Customer View-Only) -->
+    <section class="loyalty-pass" id="loyaltyPassCard">
+      <div class="pass-top">
+        <div class="pass-logo" id="passLogoContainer"></div>
+        <div class="pass-id-box">
+          <span>رقم العضوية</span>
+          <strong id="passMemberId">JC-1001</strong>
+        </div>
+      </div>
+
+      <div class="pass-customer-row">
+        <div>
+          <h2 id="passCustomerName">اختر زبوناً أو سجّل زبوناً جديداً</h2>
+          <p id="passCustomerPhone">—</p>
+        </div>
+        <span class="vip-pill" id="passCycleBadge">الجولة 1</span>
+      </div>
+
+      <div class="stamps-grid" id="stampsGrid"></div>
+
+      <div class="status-banner" id="passStatusBanner">
+        اجمع 4 مشتريات واحصل على هديتك في الزيارة الخامسة!
+      </div>
+
+      <div class="rewards-box">
+        <h4>🎁 خيارات هديتك في الزيارة الخامسة:</h4>
+        <ul>
+          <li>حماية شاشة مجانية للجهاز</li>
+          <li>خصم 20% على الكفرات والإكسسوارات</li>
+          <li>خصم 20% على خدمات الصيانة</li>
+        </ul>
+      </div>
+
+      <div class="qr-section">
+        <div id="qrcode"></div>
+        <div class="qr-caption">امسح الكود لمتابعة رصيدك وهداياك (عرض فقط)</div>
+      </div>
+
+      <div class="branches-footer">
+        <div class="branch-foot-col">
+          <strong>Jabrieh Center - المدبسة</strong>
+          بيت لحم | 02-2765557 | 0569743300
+        </div>
+        <div class="branch-foot-col">
+          <strong>Jabrieh Center 2 - شارع المهد</strong>
+          دوار نيسان - عمارة الشرق الأوسط | 02-2765558 | 0569101001
+        </div>
+      </div>
+
+      <!-- Cashier Controls (Hidden in Customer View-Only Mode) -->
+      <div class="cashier-actions no-print" id="cashierControls">
+        <button class="btn-stamp" id="btnAddStamp" onclick="addPurchaseStamp()">
+          ➕ إضافة عملية شراء (+1)
+        </button>
+
+        <button class="btn-redeem" id="btnOpenRedeem" onclick="openRedeemModal()" disabled>
+          🎁 صرف هدية الزيارة الخامسة
+        </button>
+
+        <a class="btn-whatsapp" id="btnWhatsappLink" href="#" target="_top" onclick="handleWhatsappClick(event)">
+          💬 إرسال تذكير واتساب (<span id="waBranchLabel">فرع المدبسة</span>)
+        </a>
+
+        <div class="secondary-row">
+          <button class="btn-outline green" onclick="copyWhatsappMessage()">📋 نسخ نص الرسالة</button>
+          <button class="btn-outline gold" onclick="setMode('customer')">📱 شاشة الزبون</button>
+        </div>
+
+        <div class="utility-links">
+          <button class="link-btn" onclick="copyCustomerLink()">🔗 نسخ رابط بطاقة الزبون</button>
+          <button class="link-btn" onclick="window.print()">🖨️ طباعة البطاقة</button>
+          <button class="link-btn warn" onclick="undoLastStamp()">↩️ تراجع (-1)</button>
+          <button class="link-btn danger" onclick="deleteSelectedCustomer()">🗑️ حذف</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Purchase & Gift History (Cashier Only) -->
+    <section class="card" id="historyCard">
+      <div class="card-header">
+        <h2 class="card-title">📜 سجل مشتريات وهدايا الزبون</h2>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </div>
+
+  <!-- Redeem Gift Modal -->
+  <div class="modal-backdrop" id="redeemModal">
+    <div class="modal-box">
+      <h3>🎁 اختر هدية الزيارة الخامسة للزبون</h3>
+      <button class="reward-choice" onclick="confirmRedeem('حماية شاشة مجانية')">🛡️ حماية شاشة مجانية</button>
+      <button class="reward-choice" onclick="confirmRedeem('خصم 20% على الكفرات والإكسسوارات')">📱 خصم 20% على الكفرات والإكسسوارات</button>
+      <button class="reward-choice" onclick="confirmRedeem('خصم 20% على الصيانة')">🛠️ خصم 20% على الصيانة</button>
+      <button class="btn-outline" style="width:100%;margin-top:6px;" onclick="closeRedeemModal()">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- WhatsApp Fallback Modal (For in-app webviews) -->
+  <div class="modal-backdrop" id="waModal">
+    <div class="modal-box">
+      <h3>💬 رسالة تذكير واتساب جاهزة</h3>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 8px;">تم نسخ الرسالة تلقائياً. إذا لم يفتح واتساب مباشرة، اضغط الزر أدناه أو الصق الرسالة في واتساب:</p>
+      <textarea id="waModalText" rows="5" class="input-control" style="font-size:12.5px;margin-bottom:10px;" readonly></textarea>
+      <a id="waModalDirectLink" href="#" target="_blank" rel="noopener" class="btn-whatsapp" style="margin-bottom:8px;">فتح واتساب الآن ↗️</a>
+      <button class="btn-outline" style="width:100%;" onclick="closeWaModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'jabrieh_loyalty_v3_data';
+    const LOGO_STORAGE_KEY = 'jabrieh_loyalty_custom_logo';
+    const BRANCH_STORAGE_KEY = 'jabrieh_loyalty_active_branch';
+
+    const BRANCHES = {
+      b1: {
+        id: 'b1',
+        shortName: 'فرع المدبسة',
+        fullName: 'جبرية سنتر (فرع المدبسة - بيت لحم)',
+        phone: '0569743300',
+        landline: '02-2765557'
+      },
+      b2: {
+        id: 'b2',
+        shortName: 'فرع شارع المهد',
+        fullName: 'جبرية سنتر 2 (شارع المهد - دوار نيسان - عمارة الشرق الأوسط)',
+        phone: '0569101001',
+        landline: '02-2765558'
+      }
+    };
+
+    const DEFAULT_SVG_LOGO = `
+      <svg viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+        <!-- Left Honeycomb Hexagons -->
+        <polygon points="105,12 135,29 135,63 105,80 75,63 75,29" fill="none" stroke="#18181B" stroke-width="5"/>
+        <polygon points="48,45 82,65 82,104 48,124 14,104 14,65" fill="#18181B"/>
+        <polygon points="158,42 183,56 183,85 158,99 133,85 133,56" fill="#18181B"/>
+        <polygon points="45,112 73,128 73,160 45,176 17,160 17,128" fill="none" stroke="#18181B" stroke-width="5"/>
+        <polygon points="75,148 96,160 96,184 75,196 54,184 54,160" fill="#18181B" transform="translate(0,-10)"/>
+        <polygon points="118,122 152,141 152,179 118,198 84,179 84,141" fill="none" stroke="#18181B" stroke-width="5" transform="translate(0,-12)"/>
+        <polygon points="168,125 190,138 190,163 168,176 146,163 146,138" fill="none" stroke="#18181B" stroke-width="4.5" transform="translate(0,-8)"/>
+        <!-- Main Center Hexagon around J -->
+        <polygon points="116,56 164,84 164,139 116,167 68,139 68,84" fill="#FFFFFF" stroke="#18181B" stroke-width="6"/>
+        <!-- Letter J -->
+        <path d="M124,78 L138,78 L138,128 C138,141 129,147 113,147 C99,147 91,141 91,129 L91,120 L105,120 L105,127 C105,132 108,135 114,135 C120,135 124,132 124,126 Z" fill="#C41E24"/>
+        <!-- Right Accent Hexagon -->
+        <polygon points="518,48 542,62 542,90 518,104 494,90 494,62" fill="#18181B"/>
+        <!-- Brand Wordmark ABRIEH -->
+        <text x="176" y="122" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="66" letter-spacing="3" fill="#C41E24">ABRIEH</text>
+        <!-- Subtitle ELECTRONIC CENTER -->
+        <text x="186" y="148" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="22" letter-spacing="4" fill="#18181B">ELECTRONIC</text>
+        <text x="348" y="174" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="22" letter-spacing="4" fill="#18181B">CENTER</text>
+      </svg>
+    `;
+
+    let state = {
+      customers: [],
+      selectedId: null,
+      activeBranch: localStorage.getItem(BRANCH_STORAGE_KEY) || 'b1',
+      mode: 'cashier'
+    };
+
+    let qrInstance = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
+
+    function normalizePhoneForDisplay(raw) {
+      let cleaned = (raw || '').replace(/[^\d+]/g, '');
+      if (!cleaned) return '';
+      if (cleaned.startsWith('00')) cleaned = '+' + cleaned.slice(2);
+      if (cleaned.startsWith('05')) cleaned = '+972' + cleaned.slice(1);
+      if (cleaned.startsWith('972')) cleaned = '+' + cleaned;
+      if (cleaned.startsWith('970')) cleaned = '+' + cleaned;
+      return cleaned;
+    }
+
+    function normalizePhoneForWhatsapp(raw) {
+      let digits = (raw || '').replace(/\D/g, '');
+      if (digits.startsWith('00')) digits = digits.slice(2);
+      if (digits.startsWith('05')) digits = '972' + digits.slice(1);
+      return digits;
+    }
+
+    function renderLogos() {
+      const customLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+      const markup = customLogo ? `<img src="${customLogo}" alt="Jabrieh Electronic Center" />` : DEFAULT_SVG_LOGO;
+      document.getElementById('mainLogoContainer').innerHTML = markup;
+      document.getElementById('passLogoContainer').innerHTML = markup;
+    }
+
+    function triggerLogoUpload() {
+      document.getElementById('logoFileInput').click();
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        localStorage.setItem(LOGO_STORAGE_KEY, e.target.result);
+        renderLogos();
+        showToast('✅ تم تحديث شعار جبرية سنتر وحفظه');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadData() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.customers) && saved.customers.length > 0) {
+          state.customers = saved.customers;
+          state.selectedId = saved.selectedId || saved.customers[0].id;
+        } else {
+          state.customers = [
+            {
+              id: 'JC-1001',
+              name: 'Osama hazboun',
+              phone: '+972597842324',
+              stamps: 2,
+              totalPurchases: 2,
+              giftsRedeemed: 0,
+              history: [
+                { date: '2026-12-08', branch: 'فرع المدبسة', action: 'عملية شراء #1' },
+                { date: '2026-12-08', branch: 'فرع شارع المهد', action: 'عملية شراء #2' }
+              ]
+            }
+          ];
+          state.selectedId = 'JC-1001';
+          saveData();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+
+      // Check URL params for direct customer view
+      const params = new URLSearchParams(window.location.search);
+      const cid = params.get('c');
+      const viewMode = params.get('mode');
+      if (cid) {
+        const found = state.customers.find(c => c.id === cid);
+        if (found) state.selectedId = found.id;
+      }
+      if (viewMode === 'customer') {
+        state.mode = 'customer';
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        customers: state.customers,
+        selectedId: state.selectedId
+      }));
+    }
+
+    function selectBranch(branchKey) {
+      state.activeBranch = branchKey;
+      localStorage.setItem(BRANCH_STORAGE_KEY, branchKey);
+      document.getElementById('branchBtn1').classList.toggle('active', branchKey === 'b1');
+      document.getElementById('branchBtn2').classList.toggle('active', branchKey === 'b2');
+      document.getElementById('waBranchLabel').textContent = BRANCHES[branchKey].shortName;
+      updateWhatsappButton();
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      const isCustomer = mode === 'customer';
+      document.getElementById('btnModeCashier').classList.toggle('active', !isCustomer);
+      document.getElementById('btnModeCustomer').classList.toggle('active', isCustomer);
+
+      document.getElementById('branchBar').classList.toggle('hidden', isCustomer);
+      document.getElementById('quickTools').classList.toggle('hidden', isCustomer);
+      document.getElementById('statsSection').classList.toggle('hidden', isCustomer);
+      document.getElementById('registerCard').classList.toggle('hidden', isCustomer);
+      document.getElementById('customersCard').classList.toggle('hidden', isCustomer);
+      document.getElementById('cashierControls').classList.toggle('hidden', isCustomer);
+      document.getElementById('historyCard').classList.toggle('hidden', isCustomer);
+    }
+
+    function getSelectedCustomer() {
+      return state.customers.find(c => c.id === state.selectedId) || state.customers[0] || null;
+    }
+
+    function registerCustomer() {
+      const nameEl = document.getElementById('custName');
+      const phoneEl = document.getElementById('custPhone');
+      const name = nameEl.value.trim();
+      const rawPhone = phoneEl.value.trim();
+
+      if (!name || !rawPhone) {
+        showToast('⚠️ يرجى إدخال اسم الزبون ورقم الجوال');
+        return;
+      }
+
+      const formattedPhone = normalizePhoneForDisplay(rawPhone);
+      const nextNum = 1001 + state.customers.reduce((max, c) => {
+        const n = parseInt((c.id || '').replace(/\D/g, ''), 10);
+        return !isNaN(n) && n >= max ? n + 1 : max;
+      }, 0);
+      const newId = 'JC-' + nextNum;
+
+      const newCust = {
+        id: newId,
+        name,
+        phone: formattedPhone,
+        stamps: 0,
+        totalPurchases: 0,
+        giftsRedeemed: 0,
+        history: [
+          {
+            date: new Date().toISOString().slice(0, 10),
+            branch: BRANCHES[state.activeBranch].shortName,
+            action: 'تسجيل عضوية جديدة'
+          }
+        ]
+      };
+
+      state.customers.unshift(newCust);
+      state.selectedId = newId;
+      saveData();
+
+      nameEl.value = '';
+      phoneEl.value = '';
+      renderAll();
+      showToast(`✅ تم تسجيل ${name} (${newId})`);
+    }
+
+    function selectCustomer(id) {
+      state.selectedId = id;
+      saveData();
+      renderAll();
+    }
+
+    function addPurchaseStamp() {
+      const cust = getSelectedCustomer();
+      if (!cust) return;
+      if (cust.stamps >= 4) {
+        showToast('🎁 الزبون أكمل 4 مشتريات وجاهز لصرف هدية الخامسة!');
+        return;
+      }
+      cust.stamps += 1;
+      cust.totalPurchases += 1;
+      cust.history.unshift({
+        date: new Date().toISOString().slice(0, 10),
+        branch: BRANCHES[state.activeBranch].shortName,
+        action: `إضافة عملية شراء (${cust.stamps}/4)`
+      });
+      saveData();
+      renderAll();
+      showToast(`✅ تمت إضافة عملية شراء (${cust.stamps}/4)`);
+    }
+
+    function undoLastStamp() {
+      const cust = getSelectedCustomer();
+      if (!cust || cust.stamps <= 0) {
+        showToast('لا توجد مشتريات للتراجع عنها');
+        return;
+      }
+      cust.stamps -= 1;
+      if (cust.totalPurchases > 0) cust.totalPurchases -= 1;
+      cust.history.unshift({
+        date: new Date().toISOString().slice(0, 10),
+        branch: BRANCHES[state.activeBranch].shortName,
+        action: `تراجع عن ختم (${cust.stamps}/4)`
+      });
+      saveData();
+      renderAll();
+      showToast('↩️ تم التراجع عن آخر عملية شراء');
+    }
+
+    function openRedeemModal() {
+      const cust = getSelectedCustomer();
+      if (!cust || cust.stamps < 4) return;
+      document.getElementById('redeemModal').classList.add('open');
+    }
+
+    function closeRedeemModal() {
+      document.getElementById('redeemModal').classList.remove('open');
+    }
+
+    function confirmRedeem(rewardTitle) {
+      const cust = getSelectedCustomer();
+      if (!cust) return;
+      cust.stamps = 0;
+      cust.giftsRedeemed += 1;
+      cust.history.unshift({
+        date: new Date().toISOString().slice(0, 10),
+        branch: BRANCHES[state.activeBranch].shortName,
+        action: `🎁 صرف هدية الزيارة الـ5: ${rewardTitle}`
+      });
+      saveData();
+      closeRedeemModal();
+      renderAll();
+      showToast(`🎉 تم صرف الهدية: ${rewardTitle}`);
+    }
+
+    function deleteSelectedCustomer() {
+      const cust = getSelectedCustomer();
+      if (!cust) return;
+      if (!confirm(`هل أنت متأكد من حذف الزبون ${cust.name}؟`)) return;
+      state.customers = state.customers.filter(c => c.id !== cust.id);
+      state.selectedId = state.customers[0] ? state.customers[0].id : null;
+      saveData();
+      renderAll();
+      showToast('🗑️ تم حذف الزبون');
+    }
+
+    function buildWhatsappMessage(cust) {
+      if (!cust) return '';
+      const branch = BRANCHES[state.activeBranch];
+      const remaining = Math.max(0, 4 - cust.stamps);
+
+      let progressLine = '';
+      if (cust.stamps >= 4) {
+        progressLine = `🎉 مبروك! اكتملت لديك *4 مشتريات*، وزيارتك القادمة هي *الخامسة* وهديتك جاهزة بانتظارك: (حماية شاشة مجانية، أو خصم 20% على الكفرات، أو خصم 20% على الصيانة).`;
+      } else if (remaining === 1) {
+        progressLine = `🔥 قربت كثير! رصيدك الحالي *${cust.stamps} من 4* مشتريات، وضايل لك *مشترية واحدة فقط* وتدخل على *الهدية الخامسة* 🎁.`;
+      } else {
+        progressLine = `📱 رصيدك الحالي في برنامج الولاء هو *${cust.stamps} من 4* مشتريات، وضايل لك *${remaining} مشتريات* وتاخذ *هديتك في الزيارة الخامسة* 🎁.`;
+      }
+
+      return `أهلاً ${cust.name} 👋
+${progressLine}
+
+«من تكريمنا... جهازك يحتاج إلى دلال ✨»
+
+📍 *${branch.fullName}*
+📞 جوال/واتساب: ${branch.phone} | أرضي: ${branch.landline}
+(رصيدك سارٍ في فرع المدبسة وفرع شارع المهد)`;
+    }
+
+    function getWhatsappUrl(cust) {
+      if (!cust) return '#';
+      const waPhone = normalizePhoneForWhatsapp(cust.phone);
+      const text = encodeURIComponent(buildWhatsappMessage(cust));
+      return `https://wa.me/${waPhone}?text=${text}`;
+    }
+
+    function updateWhatsappButton() {
+      const cust = getSelectedCustomer();
+      const btn = document.getElementById('btnWhatsappLink');
+      if (!cust) {
+        btn.href = '#';
+        return;
+      }
+      btn.href = getWhatsappUrl(cust);
+    }
+
+    function handleWhatsappClick(e) {
+      const cust = getSelectedCustomer();
+      if (!cust) {
+        e.preventDefault();
+        return;
+      }
+      const msg = buildWhatsappMessage(cust);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      // If running inside a sandboxed iframe, show fallback modal with direct link & copyable text
+      if (window.self !== window.top) {
+        e.preventDefault();
+        document.getElementById('waModalText').value = msg;
+        document.getElementById('waModalDirectLink').href = getWhatsappUrl(cust);
+        document.getElementById('waModal').classList.add('open');
+      }
+    }
+
+    function closeWaModal() {
+      document.getElementById('waModal').classList.remove('open');
+    }
+
+    function copyWhatsappMessage() {
+      const cust = getSelectedCustomer();
+      if (!cust) return;
+      const msg = buildWhatsappMessage(cust);
+      navigator.clipboard.writeText(msg).then(() => {
+        showToast('📋 تم نسخ رسالة الواتساب! الصقها في محادثة الزبون');
+      }).catch(() => {
+        document.getElementById('waModalText').value = msg;
+        document.getElementById('waModalDirectLink').href = getWhatsappUrl(cust);
+        document.getElementById('waModal').classList.add('open');
+      });
+    }
+
+    function copyCustomerLink() {
+      const cust = getSelectedCustomer();
+      if (!cust) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set('c', cust.id);
+      url.searchParams.set('mode', 'customer');
+      navigator.clipboard.writeText(url.toString()).then(() => {
+        showToast('🔗 تم نسخ رابط بطاقة الزبون (عرض فقط)');
+      }).catch(() => {
+        showToast('رابط الزبون: ' + url.toString());
+      });
+    }
+
+    function renderStats() {
+      const totalCust = state.customers.length;
+      const totalPurchases = state.customers.reduce((sum, c) => sum + (c.totalPurchases || 0), 0);
+      const readyCount = state.customers.filter(c => c.stamps >= 4).length;
+      const redeemedCount = state.customers.reduce((sum, c) => sum + (c.giftsRedeemed || 0), 0);
+
+      document.getElementById('statCustomers').textContent = totalCust;
+      document.getElementById('statPurchases').textContent = totalPurchases;
+      document.getElementById('statReady').textContent = readyCount;
+      document.getElementById('statRedeemed').textContent = redeemedCount;
+      document.getElementById('customerCountBadge').textContent = `${totalCust} زبون`;
+    }
+
+    function renderCustomerList() {
+      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const listEl = document.getElementById('customerList');
+      const filtered = state.customers.filter(c =>
+        c.name.toLowerCase().includes(query) ||
+        c.phone.toLowerCase().includes(query) ||
+        c.id.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center;color:var(--text-muted);font-size:13px;padding:14px;">لا يوجد زبائن مطابقون للبحث</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(c => {
+        const isSelected = c.id === state.selectedId;
+        const isReady = c.stamps >= 4;
+        return `
+          <div class="customer-item ${isSelected ? 'selected' : ''}" onclick="selectCustomer('${c.id}')">
+            <div class="c-meta">
+              <strong>${c.name}</strong>
+              <small>${c.phone} • ${c.id}</small>
+            </div>
+            <span class="c-badge ${isReady ? 'ready' : ''}">${isReady ? '🎁 4/4 جاهز' : `${c.stamps} / 4`}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPass() {
+      const cust = getSelectedCustomer();
+      const stampsGrid = document.getElementById('stampsGrid');
+      const statusBanner = document.getElementById('passStatusBanner');
+
+      if (!cust) {
+        document.getElementById('passMemberId').textContent = '—';
+        document.getElementById('passCustomerName').textContent = 'لا يوجد زبون محدد';
+        document.getElementById('passCustomerPhone').textContent = 'سجّل زبوناً جديداً من الأعلى';
+        stampsGrid.innerHTML = '';
+        return;
+      }
+
+      document.getElementById('passMemberId').textContent = cust.id;
+      document.getElementById('passCustomerName').textContent = cust.name;
+      document.getElementById('passCustomerPhone').textContent = cust.phone;
+      document.getElementById('passCycleBadge').textContent = `الجولة ${(cust.giftsRedeemed || 0) + 1}`;
+
+      let slotsHtml = '';
+      for (let i = 1; i <= 4; i++) {
+        const filled = i <= cust.stamps;
+        slotsHtml += `
+          <div class="stamp-slot ${filled ? 'filled' : ''}">
+            <span class="stamp-num">${filled ? '✓' : i}</span>
+            <span class="stamp-label">${filled ? 'تمت' : 'شراء ' + i}</span>
+          </div>
+        `;
+      }
+      const giftUnlocked = cust.stamps >= 4;
+      slotsHtml += `
+        <div class="stamp-slot gift ${giftUnlocked ? 'unlocked' : ''}">
+          <span class="stamp-num">🎁</span>
+          <span class="stamp-label">هدية 5</span>
+        </div>
+      `;
+      stampsGrid.innerHTML = slotsHtml;
+
+      const remaining = Math.max(0, 4 - cust.stamps);
+      if (giftUnlocked) {
+        statusBanner.className = 'status-banner ready';
+        statusBanner.textContent = '🎉 مبروك! اكتملت 4 مشتريات — الزيارة الخامسة هديتك جاهزة الآن!';
+      } else {
+        statusBanner.className = 'status-banner';
+        statusBanner.textContent = remaining === 1
+          ? '🔥 باقي مشترية واحدة فقط وتستحق هديتك في الزيارة الخامسة!'
+          : `رصيدك ${cust.stamps} من 4 — باقي ${remaining} مشتريات على الهدية الخامسة`;
+      }
+
+      document.getElementById('btnAddStamp').disabled = giftUnlocked;
+      document.getElementById('btnOpenRedeem').disabled = !giftUnlocked;
+      updateWhatsappButton();
+
+      // Render QR Code
+      const qrContainer = document.getElementById('qrcode');
+      qrContainer.innerHTML = '';
+      const customerViewUrl = new URL(window.location.href);
+      customerViewUrl.searchParams.set('c', cust.id);
+      customerViewUrl.searchParams.set('mode', 'customer');
+
+      if (typeof QRCode !== 'undefined') {
+        qrInstance = new QRCode(qrContainer, {
+          text: customerViewUrl.toString(),
+          width: 120,
+          height: 120,
+          colorDark: '#18181B',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+
+      // Render History
+      const historyEl = document.getElementById('historyList');
+      if (!cust.history || cust.history.length === 0) {
+        historyEl.innerHTML = `<div style="font-size:12px;color:var(--text-muted);text-align:center;">لا يوجد سجل حركات بعد</div>`;
+      } else {
+        historyEl.innerHTML = cust.history.map(h => `
+          <div class="history-item">
+            <span>${h.action} <small style="color:var(--text-muted);">(${h.branch})</small></span>
+            <span style="color:var(--text-muted);direction:ltr;">${h.date}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function exportBackup() {
+      const dataStr = JSON.stringify(state.customers, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `jabrieh-loyalty-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('💾 تم تنزيل النسخة الاحتياطية');
+    }
+
+    function triggerImportBackup() {
+      document.getElementById('backupFileInput').click();
+    }
+
+    function handleImportBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported)) {
+            state.customers = imported;
+            state.selectedId = imported[0] ? imported[0].id : null;
+            saveData();
+            renderAll();
+            showToast('📂 تم استعادة البيانات بنجاح');
+          }
+        } catch (err) {
+          showToast('⚠️ ملف النسخة الاحتياطية غير صالح');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderAll() {
+      renderStats();
+      renderCustomerList();
+      renderPass();
+    }
+
+    // Initialize
+    loadData();
+    renderLogos();
+    selectBranch(state.activeBranch);
+    setMode(state.mode);
+    renderAll();
+  </script>
+</body>
+</html>
